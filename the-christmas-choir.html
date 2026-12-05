@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Christmas Choir</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:clamp(.7rem,3vw,2rem);background:#150a0e;color:#fff4df;font-family:Georgia,serif}main{width:min(100%,68rem);border:1px solid #b58954;border-radius:.65rem;overflow:hidden;box-shadow:0 1.5rem 5rem #0009}[hidden]{display:none!important}.cover{display:grid;grid-template-areas:"cover";background:#32131b}.cover>*{grid-area:cover}.cover img{width:100%;display:block}.cover-text{align-self:end;text-align:center;padding:2.7rem 1rem 1.2rem;background:linear-gradient(transparent,#170a10f7 50%);z-index:1}h1,h2,p,blockquote{margin:0}h1{font-size:clamp(1.8rem,5vw,4rem);font-weight:normal;color:#ffe9bd;text-shadow:0 2px 8px black;margin-bottom:.55rem}button{font:600 1rem system-ui;border:1px solid #ddba83;background:#ffebc8;color:#351622;padding:.65rem 1.1rem;border-radius:.3rem;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:4px}.inside{display:grid;grid-template-columns:1fr 1fr;background:#361720}.inside img{width:100%;height:100%;object-fit:cover;object-position:center}.message{text-align:center;padding:clamp(1.1rem,4vw,3rem);display:grid;justify-items:center;align-content:center;gap:1rem}.message blockquote{font:italic clamp(1.3rem,2.7vw,2rem)/1.25 Georgia;color:#ffe9bd}.message p{font-size:clamp(1rem,2vw,1.25rem);line-height:1.4}.message h2{font:normal clamp(1.8rem,4vw,3rem) Georgia;color:#ffe9bd}figure{margin:0;width:100%;max-width:20rem}figcaption{margin-bottom:.45rem}audio{width:100%;display:block}.close{background:transparent;color:#fff4df}@media(max-width:620px){.inside{grid-template-columns:1fr}.inside img{aspect-ratio:16/9;height:auto}.cover-text{padding-top:1.5rem}}
+</style>
+<main><section class="cover" id="cover"><img src="/Gift/the-christmas-choir.webp" alt="A robed choir singing to a full congregation in a Christmas chapel"><div class="cover-text"><h1>The Christmas Choir</h1><button id="open" type="button">Open Christmas card</button></div></section>
+<section class="inside" id="inside" hidden aria-labelledby="greeting"><img src="/Gift/the-christmas-choir.webp" alt=""><div class="message"><blockquote>For God so loved the world that He gave His only Son&hellip;</blockquote><span>John 3:16</span><p>May you discover the gift of God and the true meaning of Christmas!</p><h2 id="greeting" tabindex="-1">Merry Christmas!</h2><figure><figcaption>God So Loved the World</figcaption><audio id="song" controls preload="none" src="/Gift/god-so-loved-the-world.mp3">Your browser does not support embedded audio.</audio></figure><button class="close" id="close" type="button">Close card</button></div></section></main>
+<script>
+const cover = document.getElementById('cover');
+const inside = document.getElementById('inside');
+const openButton = document.getElementById('open');
+const song = document.getElementById('song');
+openButton.addEventListener('click', () => {
+  cover.hidden = true;
+  inside.hidden = false;
+  song.play().catch(() => {});
+  document.getElementById('greeting').focus();
+});
+document.getElementById('close').addEventListener('click', () => {
+  song.pause();
+  song.currentTime = 0;
+  inside.hidden = true;
+  cover.hidden = false;
+  openButton.focus();
+});
+</script></html>
