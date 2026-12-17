@@ -12,7 +12,7 @@
   .envelope-stage .btn{padding:10px 18px}
   .envelope-stage .brandline{display:none}
 }@media(prefers-reduced-motion:reduce){.envelope-flap,.envelope-stage{transition:none}}
-</style></head><body>
+</style><style>.email-help{font:14px/1.5 system-ui,sans-serif;color:#e7cfab;margin:.4rem 0 1rem}.email-consent{display:flex;align-items:flex-start;gap:.65rem;font:15px/1.5 system-ui,sans-serif;font-weight:normal}.email-consent input{width:1.15rem;height:1.15rem;flex:none;margin-top:.2rem;accent-color:#f7e0b3}.email-actions{align-items:center}.btn:disabled{opacity:.6;cursor:wait}#status{overflow-wrap:anywhere}.play-hint{font:15px/1.5 system-ui;color:#ffe0a6}</style></head><body>
 <section class="envelope-stage" id="envelopeStage" aria-label="Christmas card envelope" hidden>
  <div class="envelope-wrap"><p class="eyebrow">The Promise Collection</p><div class="envelope" id="envelopeArt" aria-hidden="true"><div class="envelope-body"><div class="envelope-address"><small>A Christmas greeting for</small><strong id="envelopeName"></strong></div></div><div class="envelope-flap"></div><div class="seal">✦</div></div><button id="openEnvelope" class="btn" type="button">Open Your Christmas Card</button></div>
 </section>
@@ -21,11 +21,15 @@
  <section id="compose" hidden>
   <p>Add your own message and send a free musical Christmas card celebrating the birth of Jesus Christ.</p><p><a href="https://freemusic.christmas/Gift/i-want-to-worship-there.mp3" target="_blank" rel="noopener">Listen to the entire song</a></p>
   <div class="cover"><img class="art" src="/Gift/i-want-to-worship-there-cover.webp" alt="A shepherd's view of Mary, Joseph and the baby Jesus at the manger" width="960" height="540"></div>
-  <form class="panel" id="form">
+  <form class="panel" id="form" novalidate>
    <h2>Personalize your card</h2>
    <div class="names"><div><label for="to">To</label><input id="to" maxlength="60" required></div><div><label for="from">From</label><input id="from" maxlength="60" required></div></div>
    <label for="msg">Personal message (optional)</label><textarea id="msg" maxlength="400" rows="4"></textarea>
-   <div class="actions"><button class="btn" type="submit">Create Free Card Link</button></div>
+   <label for="recipientEmail">Recipient's email address</label><input id="recipientEmail" type="email" maxlength="254" autocomplete="email" placeholder="friend@example.com" aria-describedby="emailHelp">
+   <p id="emailHelp" class="email-help">Enter their email to send the card directly, or leave it blank and create a shareable card link.</p>
+   <label for="sendConsent" class="email-consent"><input id="sendConsent" type="checkbox"> <span>I know this recipient and believe they would welcome this greeting.</span></label>
+   <div hidden aria-hidden="true"><label for="websiteCheck">Website (leave blank)</label><input id="websiteCheck" autocomplete="off" tabindex="-1"></div>
+   <div class="actions email-actions"><button class="btn" id="sendFreeEmail" type="submit">Send Free Christmas Card</button><button class="btn secondary" id="createFreeLink" type="submit" formnovalidate>Create Free Card Link</button></div>
    <div id="sharing" hidden>
     <label for="shareLink">Your personalized link</label><input id="shareLink" type="url" readonly>
     <div class="actions"><button class="btn secondary" type="button" id="copy">Copy Link</button><a class="btn secondary" id="gmail" target="_blank" rel="noopener noreferrer">Open in Gmail</a><a class="btn secondary" id="email">Open Default Email App</a><button class="btn secondary" type="button" id="share" hidden>Share by Text or App</button><a class="btn secondary" id="preview" target="_blank" rel="noopener">Preview Recipient View</a></div>
@@ -35,7 +39,7 @@
  </section>
  <section id="recipient" hidden>
   <div class="card"><video class="art" id="song" controls playsinline preload="none" poster="/Gift/i-want-to-worship-there-cover.webp" src="/Gift/i-want-to-worship-there-card.mp4" aria-label="I Want to Worship There Christmas card"></video><div class="inside">
-   <h2 id="greeting" tabindex="-1"></h2>
+   <h2 id="greeting" tabindex="-1"></h2><p id="playHint" class="play-hint" role="status" hidden>Press Play on the card to enjoy the music.</p>
    <blockquote>The Manger is an appropriate place to worship the King of Kings and Lord of Lords! Merry Christmas!</blockquote>
    <p class="personal" id="personal" hidden></p><p class="personal" id="sender"></p>
    <p class="credit">Original music by Barry Draper</p><p><a href="https://freemusic.christmas/Gift/i-want-to-worship-there.mp3" target="_blank" rel="noopener">Listen to the entire song</a></p>
@@ -64,7 +68,7 @@ if (name && sender) {
     if ($('openEnvelope').disabled) return;
     $('openEnvelope').disabled = true;
     $('envelopeArt').classList.add('opening');
-    $('song').play().catch(() => {});
+    $('song').play().catch(() => { $('playHint').hidden = false; });
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     setTimeout(() => {
       $('recipient').hidden = false;
@@ -83,6 +87,59 @@ if (name && sender) {
     $('sharing').hidden = true;
     $('status').textContent = '';
   }));
+  let deliveryId = '';
+  let sending = false;
+  let sent = false;
+  const sendFields = [...Object.values(fields), $('recipientEmail'), $('sendConsent')];
+  for (const field of sendFields) field.addEventListener('input', () => {
+    deliveryId = '';
+    sent = false;
+    $('sendFreeEmail').disabled = false;
+    $('status').textContent = '';
+  });
+  async function sendFreeCard(values) {
+    if (sending || sent) return;
+    const emailField = $('recipientEmail');
+    const email = emailField.value.trim();
+    emailField.value = email;
+    if (!email || !emailField.checkValidity()) {
+      $('status').textContent = 'Please enter a valid recipient email address.';
+      emailField.focus();
+      emailField.reportValidity();
+      return;
+    }
+    if (!$('sendConsent').checked) {
+      $('status').textContent = 'Please confirm that the recipient would welcome this greeting.';
+      $('sendConsent').focus();
+      return;
+    }
+    sending = true;
+    if (!deliveryId) deliveryId = crypto.randomUUID();
+    const lock = [...sendFields, $('sendFreeEmail'), $('createFreeLink')];
+    lock.forEach(field => field.disabled = true);
+    $('status').textContent = 'Sending your Christmas card…';
+    try {
+      const response = await fetch('https://coming-home-digital-cards.vercel.app/api/free-card-send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ card: 'worship', to: values.to, from: values.from, message: values.msg,
+          email, consent: true, website: $('websiteCheck').value, requestId: deliveryId })
+      });
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) {
+        $('status').textContent = result.error || 'Email could not be sent. You can still create and share a card link.';
+        return;
+      }
+      sent = true;
+      $('status').textContent = 'Your Christmas card was accepted for email delivery! Please allow a little time for it to arrive, and ask the recipient to check their spam folder if needed.';
+    } catch {
+      $('status').textContent = 'We could not confirm email delivery. Please try again, or use Create Free Card Link.';
+    } finally {
+      sending = false;
+      lock.forEach(field => field.disabled = false);
+      $('sendFreeEmail').disabled = sent;
+    }
+  }
   $('form').addEventListener('submit', event => {
     event.preventDefault();
     const values = Object.fromEntries(Object.entries(fields).map(([key, field]) => [key, field.value.trim()]));
@@ -91,6 +148,7 @@ if (name && sender) {
       fields[values.to ? 'from' : 'to'].focus();
       return;
     }
+    if (event.submitter?.id === 'sendFreeEmail') { sendFreeCard(values); return; }
     const url = new URL(location.pathname, location.origin);
     url.hash = new URLSearchParams(values).toString();
     $('shareLink').value = url.href;
