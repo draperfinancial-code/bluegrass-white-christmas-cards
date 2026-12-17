@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>I Want to Worship There | Free Musical Christmas Card</title>
+<style>
+:root{font-family:Georgia,serif;color:#fff1d4;background:#210e15}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:radial-gradient(ellipse at top,#56212d,#210e15 75%);min-height:100vh}main{width:min(1050px,calc(100% - 2rem));margin:auto;padding:2rem 0 3rem;text-align:center}h1{font-size:clamp(2.5rem,7vw,4.5rem);font-weight:normal;margin:.5rem 0}.eyebrow{color:#ebca91;letter-spacing:.1em;font:600 .9rem system-ui}.art{width:100%;height:auto;display:block}.card video{aspect-ratio:16/9;object-fit:contain;background:#210e15}.panel,.card{border:1px solid #ba8a58;border-radius:.6rem;overflow:hidden;background:#35131e;margin:1.5rem auto}.panel{max-width:680px;padding:1.25rem;text-align:left}.panel h2{margin-top:0}.card{display:grid;grid-template-columns:1.15fr 1fr;align-items:center}.card img{height:100%;object-fit:cover}.inside{padding:1.5rem}.inside h2{font-size:clamp(1.6rem,4vw,2.5rem);overflow-wrap:anywhere}.inside blockquote{margin:1rem 0;font-size:1.3rem;font-style:italic}.personal{white-space:pre-wrap;overflow-wrap:anywhere}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem 1rem;border-radius:.35rem;border:1px solid #e7c887;background:#f7e0b3;color:#361620;font:600 1rem system-ui;cursor:pointer;text-decoration:none}.secondary{background:transparent;color:#f7e0b3}a{color:#ffe0a6}label{display:block;font-weight:bold;margin:.75rem 0 .25rem}input,textarea{width:100%;padding:.7rem;border-radius:.3rem;border:1px solid #af8868;font:1rem system-ui;background:#fffaf1;color:#24101a}textarea{resize:vertical}.names{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem}audio{max-width:100%;width:300px}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffc865;outline-offset:3px}#status{min-height:1.4em}.cover{max-width:850px;margin:1.25rem auto;border:1px solid #ba8a58;border-radius:.6rem;overflow:hidden}.credit{font-size:.95rem}@media(max-width:640px){.card,.names{grid-template-columns:1fr}.card img{height:auto}.names{gap:0}} .envelope-stage{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 30%,#254568,#071422 75%);transition:opacity .8s,visibility .8s}.envelope-stage[hidden]{display:none}.envelope-stage.departing{opacity:0;visibility:hidden}.envelope-wrap{text-align:center;width:min(92vw,600px)}.envelope-wrap .eyebrow{margin-bottom:28px}.envelope{width:min(88vw,520px);height:clamp(220px,53vw,320px);position:relative;margin:0 auto 32px;perspective:1000px;filter:drop-shadow(0 22px 25px #0009)}.envelope-body{position:absolute;inset:0;border:2px solid #e7c887;border-radius:8px;background:linear-gradient(145deg,#183957,#10243c);overflow:hidden}.envelope-body:before,.envelope-body:after{content:"";position:absolute;inset:0;background:linear-gradient(32deg,transparent 49.7%,#bb965b 50%,transparent 50.4%);opacity:.65}.envelope-body:after{transform:scaleX(-1)}.envelope-flap{position:absolute;z-index:3;top:0;left:0;width:100%;height:57%;background:linear-gradient(145deg,#345573,#172d48);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1.1s;filter:drop-shadow(0 3px 3px #0008)}.envelope-address{position:absolute;z-index:2;inset:38% 8% 10%;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#f9e4b5}.envelope-address small{font:600 11px system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase}.envelope-address strong{font-size:clamp(25px,5vw,39px);font-weight:normal;margin-top:8px}.seal{position:absolute;z-index:4;top:47%;left:50%;transform:translate(-50%,-50%);border-radius:50%;width:58px;height:58px;border:2px solid #f8e1a4;background:radial-gradient(circle,#e5c17a,#9d7437);display:grid;place-items:center;color:#17253b;font-size:30px;box-shadow:0 2px 12px #0008;transition:opacity .3s}.envelope.opening .envelope-flap{transform:rotateX(170deg)}.envelope.opening .seal{opacity:0}.envelope-stage .hint{font:14px/1.6 system-ui,sans-serif;color:#e6d6b8;margin:0 0 18px}.envelope-stage .btn{font-size:16px;padding:16px 25px}.envelope-stage .brandline{margin-top:26px;font-size:14px;color:#d5b879}
+.envelope-stage{overflow:auto}
+.envelope:not(.opening){cursor:pointer}
+@media(max-height:600px){
+  .envelope-stage{padding:12px}
+  .envelope-wrap .eyebrow{margin-bottom:12px}
+  .envelope{height:clamp(112px,42vh,250px);margin-bottom:12px}
+  .envelope-stage .hint{margin-bottom:10px}
+  .envelope-stage .btn{padding:10px 18px}
+  .envelope-stage .brandline{display:none}
+}@media(prefers-reduced-motion:reduce){.envelope-flap,.envelope-stage{transition:none}}
+</style></head><body>
+<section class="envelope-stage" id="envelopeStage" aria-label="Christmas card envelope" hidden>
+ <div class="envelope-wrap"><p class="eyebrow">The Promise Collection</p><div class="envelope" id="envelopeArt" aria-hidden="true"><div class="envelope-body"><div class="envelope-address"><small>A Christmas greeting for</small><strong id="envelopeName"></strong></div></div><div class="envelope-flap"></div><div class="seal">✦</div></div><button id="openEnvelope" class="btn" type="button">Open Your Christmas Card</button></div>
+</section>
+<main id="main">
+ <p class="eyebrow">THE PROMISE COLLECTION</p><h1>I Want to Worship There</h1>
+ <section id="compose" hidden>
+  <p>Add your own message and send a free musical Christmas card celebrating the birth of Jesus Christ.</p>
+  <div class="cover"><img class="art" src="/Gift/i-want-to-worship-there-cover.webp" alt="A shepherd's view of Mary, Joseph and the baby Jesus at the manger" width="960" height="540"></div>
+  <form class="panel" id="form">
+   <h2>Personalize your card</h2>
+   <div class="names"><div><label for="to">To</label><input id="to" maxlength="60" required></div><div><label for="from">From</label><input id="from" maxlength="60" required></div></div>
+   <label for="msg">Personal message (optional)</label><textarea id="msg" maxlength="400" rows="4"></textarea>
+   <div class="actions"><button class="btn" type="submit">Create Free Card Link</button></div>
+   <div id="sharing" hidden>
+    <label for="shareLink">Your personalized link</label><input id="shareLink" type="url" readonly>
+    <div class="actions"><button class="btn secondary" type="button" id="copy">Copy Link</button><a class="btn secondary" id="gmail" target="_blank" rel="noopener noreferrer">Open in Gmail</a><a class="btn secondary" id="email">Open Default Email App</a><button class="btn secondary" type="button" id="share" hidden>Share by Text or App</button><a class="btn secondary" id="preview" target="_blank" rel="noopener">Preview Recipient View</a></div>
+   </div>
+   <p id="status" role="status"></p>
+  </form>
+ </section>
+ <section id="recipient" hidden>
+  <div class="card"><video class="art" id="song" controls playsinline preload="none" poster="/Gift/i-want-to-worship-there-cover.webp" src="/Gift/i-want-to-worship-there-card.mp4" aria-label="I Want to Worship There Christmas card"></video><div class="inside">
+   <h2 id="greeting" tabindex="-1"></h2>
+   <blockquote>The Manger is an appropriate place to worship the King of Kings and Lord of Lords! Merry Christmas!</blockquote>
+   <p class="personal" id="personal" hidden></p><p class="personal" id="sender"></p>
+   <p class="credit">Original music by Barry Draper</p><p><a href="/Gift/i-want-to-worship-there.mp3">Listen to the Full Song</a></p>
+  </div></div>
+  
+ <p><a href="/i-want-to-worship-there.html">Send a Free I Want to Worship There Card</a></p>
+ </section>
+ <p><a href="/#free-digital-cards">Browse the Free Digital Card Collection</a></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const fields = { to: $('to'), from: $('from'), msg: $('msg') };
+const params = new URLSearchParams(location.hash.slice(1));
+const read = (key, max) => (params.get(key) || '').trim().slice(0, max);
+const name = read('to', 60);
+const sender = read('from', 60);
+if (name && sender) {
+  $('envelopeStage').hidden = false;
+  $('main').inert = true;
+  $('envelopeName').textContent = name;
+  $('greeting').textContent = 'For ' + name;
+  $('personal').textContent = read('msg', 400);
+  $('personal').hidden = !$('personal').textContent;
+  $('sender').textContent = 'From ' + sender;
+  function openEnvelope() {
+    if ($('openEnvelope').disabled) return;
+    $('openEnvelope').disabled = true;
+    $('envelopeArt').classList.add('opening');
+    $('song').play().catch(() => {});
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(() => {
+      $('recipient').hidden = false;
+      $('main').inert = false;
+      $('envelopeStage').classList.add('departing');
+      $('greeting').focus();
+      setTimeout(() => { $('envelopeStage').hidden = true; }, reduced ? 0 : 800);
+    }, reduced ? 0 : 650);
+  }
+  $('openEnvelope').addEventListener('click', openEnvelope);
+  $('envelopeArt').addEventListener('click', openEnvelope);
+} else {
+  $('compose').hidden = false;
+  $('share').hidden = typeof navigator.share !== 'function';
+  Object.values(fields).forEach(field => field.addEventListener('input', () => {
+    $('sharing').hidden = true;
+    $('status').textContent = '';
+  }));
+  $('form').addEventListener('submit', event => {
+    event.preventDefault();
+    const values = Object.fromEntries(Object.entries(fields).map(([key, field]) => [key, field.value.trim()]));
+    if (!values.to || !values.from) {
+      $('status').textContent = 'Please enter a recipient and sender name.';
+      fields[values.to ? 'from' : 'to'].focus();
+      return;
+    }
+    const url = new URL(location.pathname, location.origin);
+    url.hash = new URLSearchParams(values).toString();
+    $('shareLink').value = url.href;
+    $('preview').href = url.href;
+    const subject = 'A Christmas card for you';
+    const body = 'Open your musical Christmas card: ' + url.href;
+    const gmail = new URL('https://mail.google.com/mail/');
+    gmail.search = new URLSearchParams({ view: 'cm', fs: '1', su: subject, body }).toString();
+    $('gmail').href = gmail.href;
+    $('email').href = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    $('sharing').hidden = false;
+    $('status').textContent = 'Your card link is ready to share.';
+    $('shareLink').focus();
+    $('shareLink').select();
+  });
+  $('copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('shareLink').value);
+      $('status').textContent = 'Card link copied.';
+    } catch {
+      $('shareLink').focus();
+      $('shareLink').select();
+      $('status').textContent = 'Copy the selected link to share your card.';
+    }
+  });
+  $('share').addEventListener('click', async () => {
+    try {
+      await navigator.share({ title: 'I Want to Worship There', url: $('shareLink').value });
+    } catch (error) {
+      if (error.name !== 'AbortError') $('status').textContent = 'Use Copy Link or Open in Gmail to share your card.';
+    }
+  });
+}
+</script></body></html>
