@@ -28,14 +28,16 @@
    <h2>Personalize your card</h2>
    <div class="names"><div><label for="to">To</label><input id="to" maxlength="60" required></div><div><label for="from">From</label><input id="from" maxlength="60" required></div></div>
    <label for="msg">Personal message (optional)</label><textarea id="msg" maxlength="400" rows="4"></textarea>
+   <div class="actions"><button class="btn" id="sendText" type="submit">Send by Text Message</button></div>
+   <p class="email-help">Opens your phone's texting app with your personalized card link. Choose a contact and send it yourself. No email address is needed.</p>
    <label for="recipientEmail">Recipient's email address</label><input id="recipientEmail" type="email" maxlength="254" autocomplete="email" placeholder="friend@example.com" aria-describedby="emailHelp">
-   <p id="emailHelp" class="email-help">Enter their email to send the card directly, or leave it blank and create a shareable card link.</p>
+   <p id="emailHelp" class="email-help">Optional: enter their email to send the card directly, or create a shareable card link.</p>
    <label for="sendConsent" class="email-consent"><input id="sendConsent" type="checkbox"> <span>I know this recipient and believe they would welcome this greeting.</span></label>
    <div hidden aria-hidden="true"><label for="websiteCheck">Website (leave blank)</label><input id="websiteCheck" autocomplete="off" tabindex="-1"></div>
-   <div class="actions email-actions"><button class="btn" id="sendFreeEmail" type="submit">Send Free Christmas Card</button><button class="btn secondary" id="createFreeLink" type="submit" formnovalidate>Create Free Card Link</button></div>
+   <div class="actions email-actions"><button class="btn" id="sendFreeEmail" type="submit">Send Free Card by Email</button><button class="btn secondary" id="createFreeLink" type="submit" formnovalidate>Create Free Card Link</button></div>
    <div id="sharing" hidden>
     <label for="shareLink">Your personalized link</label><input id="shareLink" type="url" readonly>
-    <div class="actions"><button class="btn secondary" type="button" id="copy">Copy Link</button><a class="btn secondary" id="gmail" target="_blank" rel="noopener noreferrer">Open in Gmail</a><a class="btn secondary" id="email">Open Default Email App</a><button class="btn secondary" type="button" id="share" hidden>Share by Text or App</button><a class="btn secondary" id="preview" target="_blank" rel="noopener">Preview Recipient View</a></div>
+    <div class="actions"><a class="btn" id="sms">Send by Text Message</a><button class="btn secondary" type="button" id="copy">Copy Link</button><a class="btn secondary" id="gmail" target="_blank" rel="noopener noreferrer">Open in Gmail</a><a class="btn secondary" id="email">Open Default Email App</a><button class="btn secondary" type="button" id="share" hidden>Share by Text or App</button><a class="btn secondary" id="preview" target="_blank" rel="noopener">Preview Recipient View</a></div>
    </div>
    <p id="status" role="status"></p>
   </form>
@@ -118,7 +120,7 @@ if (name && sender) {
     }
     sending = true;
     if (!deliveryId) deliveryId = crypto.randomUUID();
-    const lock = [...sendFields, $('sendFreeEmail'), $('createFreeLink')];
+    const lock = [...sendFields, $('sendFreeEmail'), $('createFreeLink'), $('sendText')];
     lock.forEach(field => field.disabled = true);
     $('status').textContent = 'Sending your Christmas card…';
     try {
@@ -158,12 +160,26 @@ if (name && sender) {
     $('preview').href = url.href;
     const subject = 'A Christmas card for you';
     const body = 'Open your musical Christmas card: ' + url.href;
+    // iOS Messages expects &body; Android messaging apps expect ?body.
+    const appleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    $('sms').href = 'sms:' + (appleMobile ? '&' : '?') + 'body=' +
+      encodeURIComponent('You have a musical Christmas card!\n' + url.href);
     const gmail = new URL('https://mail.google.com/mail/');
     gmail.search = new URLSearchParams({ view: 'cm', fs: '1', su: subject, body }).toString();
     $('gmail').href = gmail.href;
     $('email').href = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     $('sharing').hidden = false;
     $('status').textContent = 'Your card link is ready to share.';
+    if (event.submitter?.id === 'sendText') {
+      const mobile = appleMobile || /Android/i.test(navigator.userAgent);
+      if (mobile) {
+        $('status').textContent = 'Choose a recipient in your texting app and tap Send. If it does not open, copy the card link below.';
+        $('sms').click();
+        return;
+      }
+      $('status').textContent = 'Your link is ready. Use Send by Text Message, Share by Text or App, or copy the link into your messaging app.';
+    }
     $('shareLink').focus();
     $('shareLink').select();
   });
